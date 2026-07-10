@@ -4,8 +4,8 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-tinybird-cli = "*"
 
 [dev-packages]
+tinybird-cli = "*"
 
 
