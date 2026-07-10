@@ -1,0 +1,92 @@
+# ─── Papermark ─ Stack Local ──────────────────────────────────────────────────
+# Sobe PostgreSQL, Redis (REST-compatível com Upstash) e MinIO (S3 local).
+#
+# Uso:
+#   docker compose up -d          → sobe tudo em background
+#   docker compose down -v        → para e apaga volumes
+#   docker compose logs -f        → logs em tempo real
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── PostgreSQL 16 ────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: papermark-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: papermark
+      POSTGRES_PASSWORD: papermark
+      POSTGRES_DB: papermark
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U papermark -d papermark"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Redis REST (compatível com @upstash/redis) ────────────────────────────
+  # serverless-redis-http expõe uma API REST igual à do Upstash,
+  # então o client @upstash/redis funciona sem modificação.
+  redis-backend:
+    image: redis:7-alpine
+    container_name: papermark-redis-backend
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+
+  redis-rest:
+    image: hiett/serverless-redis-http:latest
+    container_name: papermark-redis-rest
+    restart: unless-stopped
+    environment:
+      SRH_MODE: env
+      SRH_TOKEN: local_dev_redis_token
+      SRH_CONNECTION_STRING: "redis://redis-backend:6379"
+    ports:
+      - "8079:80"
+    depends_on:
+      - redis-backend
+
+  # ── MinIO (S3-compatível) ────────────────────────────────────────────────
+  minio:
+    image: minio/minio:latest
+    container_name: papermark-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"   # S3 API
+      - "9001:9001"   # Console web (http://localhost:9001)
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # ── Criação automática do bucket papermark-documents ─────────────────────
+  minio-init:
+    image: minio/mc:latest
+    container_name: papermark-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+        mc alias set local http://minio:9000 minioadmin minioadmin;
+        mc mb --ignore-existing local/papermark-documents;
+        mc anonymous set download local/papermark-documents;
+        echo 'Bucket papermark-documents criado com sucesso.';
+      "
+
+volumes:
+  postgres_data:
+  redis_data:
+  minio_data:

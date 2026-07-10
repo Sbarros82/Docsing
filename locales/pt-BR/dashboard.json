@@ -1,0 +1,56 @@
+{
+  "login": {
+    "title": "Bem-vindo ao Papermark",
+    "subtitle": "Compartilhe documentos. Não anexos.",
+    "emailPlaceholder": "nome@exemplo.com.br",
+    "continueEmail": "Continuar com E-mail",
+    "continueGoogle": "Continuar com Google",
+    "continueLinkedIn": "Continuar com LinkedIn",
+    "continuePasskey": "Continuar com chave de acesso",
+    "continueSAML": "Continuar com SAML SSO",
+    "or": "ou",
+    "terms": "Ao continuar, você concorda com os",
+    "termsLink": "Termos de Serviço",
+    "and": "e",
+    "privacyLink": "Política de Privacidade",
+    "ssoRequired": "Sua organização exige login via SSO",
+    "ssoRequiredDetail": "Use a opção SAML SSO abaixo para entrar com o provedor de identidade da sua empresa.",
+    "errorSending": "Erro ao enviar e-mail — tente novamente?",
+    "lastUsed": "Último usado"
+  },
+  "welcome": {
+    "title": "Bem-vindo ao",
+    "subtitle": "O Papermark oferece o poder de compartilhar seus documentos com segurança e causar uma impressão duradoura.",
+    "getStarted": "Começar",
+    "back": "Voltar"
+  },
+  "nav": {
+    "dashboard": "Painel",
+    "allDocuments": "Todos os Documentos",
+    "allDatarooms": "Todos os Data Rooms",
+    "visitors": "Visitantes",
+    "contracts": "Contratos",
+    "workflows": "Fluxos de Trabalho",
+    "branding": "Identidade Visual",
+    "generalSettings": "Configurações Gerais",
+    "general": "Geral",
+    "team": "Equipe",
+    "domains": "Domínios",
+    "billing": "Faturamento",
+    "security": "Segurança",
+    "integrations": "Integrações",
+    "webhooks": "Webhooks",
+    "api": "API",
+    "notifications": "Notificações",
+    "profile": "Perfil"
+  },
+  "user": {
+    "settings": "Configurações",
+    "logout": "Sair",
+    "language": "Idioma"
+  },
+  "language": {
+    "en": "English",
+    "ptBR": "Português (BR)"
+  }
+}
