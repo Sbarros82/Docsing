@@ -2,7 +2,7 @@
 import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
 
-export const runtime = "nodejs";
+export const runtime = "edge";
 
 /**
  * @name Headline Template
@@ -11,9 +11,6 @@ export const runtime = "nodejs";
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
   const title = searchParams.get("title") || "Papermark Document";
-  const Inter = await fetch(
-    new URL("@/public/_static/Inter-Bold.ttf", import.meta.url),
-  ).then((res) => res.arrayBuffer());
 
   return new ImageResponse(
     (
@@ -31,12 +28,6 @@ export async function GET(request: NextRequest) {
       headers: {
         "Cache-Control": "public, max-age=3600, immutable",
       },
-      fonts: [
-        {
-          name: "Inter",
-          data: Inter,
-        },
-      ],
     },
   );
 }
